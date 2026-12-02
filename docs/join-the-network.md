@@ -5,8 +5,8 @@ description: Get a hub ID and add your hub to the hub list of testnet or mainnet
 
 # Join the network
 
-The hub list connects the hubs of a network. It maps each hub ID to the URL of its hub. To join, add
-your hub to the list with a pull request.
+The hub list connects the hubs of a network. It maps each hub ID to the URL of its hub. To join, accept
+the [operator terms](operator-terms.md) and add your hub to the list with a pull request.
 { .iscc-lead }
 
 ## The hub lists
@@ -47,8 +47,9 @@ Clients and monitors get the public key of a hub from the DID document of its do
 2. Deploy your hub with this hub ID and the matching realm. See [Run a hub](run-a-hub.md).
 3. Check that `https://<your domain>/.well-known/did.json` shows your public key.
 4. Fork [iscc/iscc-hub](https://github.com/iscc/iscc-hub) and add your entry to the list.
-5. Open a pull request to the `main` branch. In the description, give your organization and a contact address.
-6. The ISCC Foundation reviews and merges the pull request.
+5. Open a pull request to the `main` branch. Copy the [acceptance line](operator-terms.md#acceptance) of the operator
+    terms into the description and fill in the brackets.
+6. The ISCC Foundation reviews and merges the pull request. Your listing takes effect with the merge.
 
 The same process applies to testnet and mainnet. Start on testnet. Move to mainnet when your hub runs reliably.
 
@@ -58,6 +59,9 @@ The same process applies to testnet and mainnet. Start on testnet. Move to mainn
     and clients do not find your hub in the list.
 
 ## Rules for listed hubs
+
+Every listed hub runs under the [ISCC-HUB Operator Terms](operator-terms.md), the hub of the ISCC Foundation included.
+In practice:
 
 - Run one hub for each hub ID. Never run two databases with the same hub ID.
 - Keep the hub reachable at its URL. Monitors and clients download its log.

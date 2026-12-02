@@ -25,6 +25,7 @@ The documentation is at **[hub.iscc.codes](https://hub.iscc.codes/)**:
 - [Run a hub](https://hub.iscc.codes/run-a-hub/): deploy the container image with SQLite or PostgreSQL
 - [Configuration](https://hub.iscc.codes/configuration/): all environment variables
 - [Join the network](https://hub.iscc.codes/join-the-network/): add your hub to the hub list
+- [Operator terms](https://hub.iscc.codes/operator-terms/): the terms every listed hub accepts
 - [Operations](https://hub.iscc.codes/operations/): backups, upgrades and monitoring
 - [Use the API](https://hub.iscc.codes/use-the-api/): declare, resolve and search
 

@@ -21,6 +21,7 @@ nav = [
     { "Run a hub" = "run-a-hub.md" },
     { "Configuration" = "configuration.md" },
     { "Join the network" = "join-the-network.md" },
+    { "Operator terms" = "operator-terms.md" },
     { "Operations" = "operations.md" },
     { "Use the API" = "use-the-api.md" },
     { "For Coding Agents" = "for-coding-agents.md" },
