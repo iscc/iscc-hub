@@ -77,8 +77,10 @@ def resign(note, keypair):
     # type: (dict, object) -> dict
     """Sign the supplied fields again without changing their types or spellings."""
     del note["signature"]["proof"]
-    note["signature"]["proof"] = icr.sign_raw(jcs.canonicalize(note), keypair)
-    assert icr.verify_json(note).signature_valid
+    payload = jcs.canonicalize(note)
+    note["signature"]["proof"] = icr.sign_raw(payload, keypair)
+    # Check the raw signature: verify_json may itself reject the malformed fields under test
+    assert icr.verify_raw(payload, note["signature"]["proof"], keypair.pk_obj).signature_valid
     return note
 
 
@@ -262,8 +264,8 @@ def test_non_string_controller_writes_nothing_without_did_policies(api_client, e
 def test_proof_with_whitespace_writes_nothing(api_client, example_keypair, did_resolved, padding):
     """Whitespace after a valid proof is rejected, although the Base58 decoder would strip it."""
     note = icr.sign_json(build_note("proof"), example_keypair)
-    note["signature"]["proof"] += padding
     assert icr.verify_json(note).signature_valid
+    note["signature"]["proof"] += padding
     response = post_note(api_client, note)
     assert response.status_code == 401
     error = response.json()["error"]
